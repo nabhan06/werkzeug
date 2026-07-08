@@ -91,6 +91,8 @@ Version 3.2.0
     ETag will be different. :pr:`3164`
 -   ``generate_password_hash`` uses ``secrets.token_urlsafe`` to generate salt.
     The private ``gen_salt`` method is removed. :pr:`3167`
+-   Parsing an ``If-Match``/``If-None-Match``/``If-Range`` header no longer
+    backtracks quadratically on a value with a long run of whitespace.
 
 
 Version 3.1.8

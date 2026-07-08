@@ -319,6 +319,16 @@ class TestHTTPUtility:
         assert bool(etags)
         assert etags.contains_raw('W/"foo"')
 
+    def test_etags_no_redos(self):
+        # A run of whitespace with no comma used to backtrack quadratically
+        # in the parser, so a small header caused seconds of CPU time.
+        import time
+
+        value = '"' + " " * 100_000
+        start = time.perf_counter()
+        ETags.from_header(value)
+        assert time.perf_counter() - start < 1
+
     def test_remove_entity_headers(self):
         now = http.http_date()
         headers1 = [

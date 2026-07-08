@@ -7,7 +7,7 @@ import typing as t
 if t.TYPE_CHECKING:
     import typing_extensions as te
 
-_etag_re = re.compile(r'([Ww]/)?(?:"(.*?)"|(.*?))(?:\s*,\s*|$)')
+_etag_re = re.compile(r'\s*([Ww]/)?(?:"([^"]*)"|([^\s",]*))\s*(?:,|$)')
 
 
 class ETags(cabc.Collection[str]):
